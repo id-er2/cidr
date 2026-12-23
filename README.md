@@ -62,6 +62,34 @@ Combines duplicate, overlapping and adjacent networks where they can be
 represented by fewer CIDRs. Accepts up to 4096 inputs of one IP version.
 Input networks are normalized before merging.
 
+## Sample output
+
+    $ python3 cidr.py info 192.0.2.42/24
+    network: 192.0.2.0/24
+    version: 4
+    prefix: 24
+    netmask: 255.255.255.0
+    hostmask: 0.0.0.255
+    total_addresses: 256
+    host_addresses: 254
+    first_host: 192.0.2.1
+    last_host: 192.0.2.254
+    first_address: 192.0.2.0
+    last_address: 192.0.2.255
+    broadcast: 192.0.2.255
+    input_normalized: True
+    note: Host counts follow Python ipaddress conventions, not a promise of routability or assignment.
+
+    $ python3 cidr.py split 192.0.2.0/24 26
+    network: 192.0.2.0/24
+    new_prefix: 26
+    count: 4
+    networks:
+      192.0.2.0/26
+      192.0.2.64/26
+      192.0.2.128/26
+      192.0.2.192/26
+
 ## Exit codes
 
 - `0`: calculation succeeded, or membership is true
