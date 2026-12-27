@@ -5,6 +5,9 @@ library only. No network requests, scanning or saved history.
 
 ## Usage
 
+> **Windows:** type `python` where these examples say `python3`. The Python
+> installer puts `python` and `py` on PATH, not `python3`.
+
 ```
 git clone https://github.com/id-er2/cidr.git
 cd cidr
